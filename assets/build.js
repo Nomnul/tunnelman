@@ -48,7 +48,7 @@ const black = wordmark('#111111');
 const IMAGES = {
   banner: [1280, 360, svg(1280, 360, '#000000', face(70, 25, 310) + wordmark('#ffffff').place(430, 180 - 780 * BOX.h / black.width / 2, 780))],
   'banner-light': [1280, 360, svg(1280, 360, '#ffffff', face(70, 25, 310) + black.place(430, 180 - 780 * BOX.h / black.width / 2, 780))],
-  'social-preview': [1280, 640, svg(1280, 640, '#000000', face(135, 100, 440) + wordmark('#ffffff').place(610, 320 - 520 * BOX.h / black.width / 2, 520))],
+  'social-preview': [1280, 640, svg(1280, 640, '#000000', face(70, 165, 310) + wordmark('#ffffff').place(430, 320 - 780 * BOX.h / black.width / 2, 780))],
   logo: [1000, 1000, svg(1000, 1000, '#ffffff', face(190, 90, 620) + black.place(160, 740, 680))],
 };
 
