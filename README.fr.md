@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/banner.png" alt="TunnelMan" width="100%"></p>
 
-<p align="center"><a href="README.md">English</a> · <b>Français</b></p>
+<p align="center"><a href="README.md">English</a> · <b>Français</b> · <a href="README.zh.md">简体中文</a></p>
 
 <p align="center">
   <b>Plus de tokens, en parlant comme un conférencier qui a tout son temps.</b><br>
@@ -86,180 +86,171 @@ Tu poses une question simple. Tu reçois la réponse. Deux lignes. Pas de bonjou
 
 </details>
 
-### Avec TunnelMan (1644 mots)
+### Avec TunnelMan (1693 mots)
 
 <details>
 <summary>Entrer dans le tunnel</summary>
 
-> # Docker : exposé complet, du problème jusqu'à la solution
+> # Docker : exposé complet à l'usage d'une personne curieuse
 >
-> Bonjour, et soyez chaleureusement remercié pour cette excellente question. Elle est courte, directe, et elle ouvre pourtant la porte à l'un des sujets les plus structurants de l'informatique contemporaine.
+> Bonjour, et soyez chaleureusement remercié pour cette question. Elle est excellente, car elle porte sur l'un des outils les plus présents dans l'informatique contemporaine, et elle a le mérite d'aller à l'essentiel : avant de savoir comment utiliser une chose, il convient de savoir ce qu'elle est.
 >
-> Si je la reformule, vous souhaitez savoir ce qu'est cet outil dont les développeurs parlent si souvent, à quoi il sert, et par quel mécanisme il rend les services qu'on lui attribue. Cette interrogation est importante, car Docker intervient aujourd'hui dans le développement, les tests et le déploiement d'un très grand nombre d'applications.
+> Si je la reformule, vous souhaitez comprendre quel objet se cache derrière le nom « Docker », à quel besoin il répond et de quelle manière il fonctionne. Cette question importe, parce que Docker intervient dans le développement, les tests et la mise en production de très nombreux logiciels, c'est-à-dire au moment où ceux-ci sont mis à la disposition de leurs utilisateurs.
 >
 > ## Plan de l'exposé
 >
-> 1. Le problème que Docker cherche à résoudre
-> 2. Les notions fondamentales
-> 3. La différence avec une machine virtuelle
-> 4. Le fonctionnement sous le capot
-> 5. Deux exemples détaillés
-> 6. Les alternatives et les erreurs fréquentes
-> 7. Une foire aux questions et un glossaire
-> 8. La réponse proprement dite, suivie de sa conclusion
->
-> ---
+> 1. Le problème que Docker cherche à résoudre.
+> 2. La définition proprement dite.
+> 3. Le vocabulaire fondamental.
+> 4. La comparaison avec les machines virtuelles.
+> 5. Le fonctionnement interne.
+> 6. Deux exemples pratiques.
+> 7. Les avantages, les limites, les solutions voisines et les erreurs fréquentes.
+> 8. Un glossaire, une foire aux questions, puis une synthèse.
 >
 > ## 1. Le problème initial
 >
-> Il convient de commencer par une situation bien connue. Une personne écrit un programme sur son ordinateur, où celui-ci fonctionne parfaitement. Elle le transmet ensuite à un collègue, ou l'installe sur un serveur (c'est-à-dire un ordinateur chargé de fournir un service à d'autres ordinateurs), et le programme refuse de démarrer. La célèbre phrase « pourtant, cela fonctionne sur ma machine » est alors prononcée.
+> Imaginons qu'une développeuse écrive une application sur son ordinateur. Cette application fonctionne parfaitement chez elle. Elle la transmet ensuite à un collègue, chez qui elle refuse obstinément de démarrer. La cause peut être une version différente du langage de programmation, une bibliothèque absente (c'est-à-dire un ensemble de code réutilisable dont l'application a besoin), ou encore un réglage du système que personne n'avait pensé à noter.
 >
-> La cause tient généralement à l'environnement, à savoir l'ensemble des éléments qui entourent le programme : la version du langage utilisé, les bibliothèques installées (des morceaux de code réutilisables, écrits par d'autres), les réglages du système d'exploitation ou encore certaines variables de configuration. Il suffit qu'un seul de ces éléments diffère pour que le comportement change.
+> Cette situation est si courante qu'elle a donné naissance à une formule célèbre : « Pourtant, ça marche sur ma machine. »
 >
-> Autrement dit, le programme ne voyage jamais seul. L'idée de Docker consiste précisément à faire voyager le programme **avec** son environnement, de manière à ce que ce qui a été préparé à un endroit puisse être reproduit à un autre.
+> Considéré sous un autre angle, le problème est le suivant : un programme n'est presque jamais autonome. Il dépend d'un environnement, et cet environnement varie d'un ordinateur à l'autre. Il serait donc souhaitable de livrer non seulement le programme, mais aussi tout ce qui l'entoure.
 >
-> ## 2. Les notions fondamentales
+> ## 2. La définition
 >
-> Trois mots reviennent sans cesse, et il est indispensable de les distinguer.
+> Voici la réponse, que vous avez bien méritée.
 >
-> **L'image** est un modèle figé, en lecture seule, qui contient le programme, ses dépendances (tout ce dont il a besoin pour fonctionner) et les instructions de démarrage. Par analogie, il s'agit d'une recette accompagnée de tous ses ingrédients soigneusement emballés.
+> > **Docker est un outil qui permet d'emballer une application avec tout ce dont elle a besoin pour fonctionner, puis de l'exécuter dans un espace isolé appelé « conteneur ».**
 >
-> **Le conteneur** est une instance en cours d'exécution, ou arrêtée, de cette image. Pour poursuivre l'analogie, c'est le plat effectivement préparé. Une même image permet de créer un, dix ou cent conteneurs.
+> Par conséquent, l'application se comporte de façon très semblable sur l'ordinateur de la développeuse, sur celui de son collègue et sur un serveur (un ordinateur chargé de rendre un service à d'autres).
 >
-> **Le Dockerfile** est un fichier texte qui décrit, étape par étape, la manière de construire une image. Son grand mérite est que la préparation de l'environnement devient écrite, relisible et partageable, au lieu de reposer sur la mémoire d'une personne.
+> L'analogie habituelle, qu'il faut prendre pour ce qu'elle est, est celle du conteneur maritime. Un navire n'a pas besoin de savoir si la caisse métallique renferme des bananes ou des pièces automobiles : ses dimensions sont normalisées, et les grues savent la manipuler. De même, une machine équipée de Docker peut lancer un conteneur sans que l'on doive y installer à la main chacun des composants de l'application.
 >
-> À ces trois notions s'ajoute **le registre**, un entrepôt où l'on dépose et récupère des images. Le plus connu se nomme Docker Hub.
+> Docker a été présenté au public en 2013 par la société dotCloud, sous l'impulsion notamment de Solomon Hykes. La société a ensuite adopté le nom de Docker.
 >
-> | Notion | Rôle | Analogie |
+> ## 3. Le vocabulaire fondamental
+>
+> | Terme | Signification | Analogie |
 > |---|---|---|
-> | Dockerfile | Décrire la construction | La recette écrite |
-> | Image | Conserver le résultat figé | Le kit d'ingrédients emballé |
-> | Conteneur | Exécuter | Le plat servi |
-> | Registre | Stocker et distribuer | L'entrepôt |
+> | **Dockerfile** | Fichier texte décrivant les étapes de fabrication d'une image | La recette |
+> | **Image** | Modèle en lecture seule contenant l'application et son environnement | Le moule |
+> | **Conteneur** | Instance d'une image en cours d'exécution, ou arrêtée | Le gâteau issu du moule |
+> | **Registre** | Service qui stocke et distribue des images, par exemple Docker Hub | La bibliothèque |
+> | **Volume** | Espace de stockage qui survit à la suppression du conteneur | Le disque dur externe |
 >
-> ## 3. Conteneur et machine virtuelle
+> La distinction entre image et conteneur est la plus importante. Une seule image peut servir à créer dix conteneurs, lesquels vivront chacun leur existence propre. Autrement dit, l'image est le plan, tandis que le conteneur est la réalisation de ce plan.
 >
-> Une confusion très répandue consiste à considérer le conteneur comme une petite machine virtuelle. Il est donc nécessaire de s'arrêter sur ce point.
+> ## 4. Conteneurs et machines virtuelles
 >
-> Une **machine virtuelle** est un ordinateur simulé par logiciel. Elle embarque son propre système d'exploitation complet, y compris son propre **noyau** (la partie centrale du système, qui dialogue avec le matériel et répartit les ressources).
->
-> Un **conteneur**, en revanche, n'embarque pas de noyau : il partage celui de la machine qui l'héberge, tout en étant isolé des autres processus (les programmes en cours d'exécution).
+> Une **machine virtuelle** est un ordinateur simulé par logiciel, qui possède son propre système d'exploitation complet. Un conteneur, en revanche, partage le **noyau** (la partie centrale du système d'exploitation, qui gère le matériel) de la machine qui l'héberge.
 >
 > | Critère | Conteneur | Machine virtuelle |
 > |---|---|---|
-> | Noyau | Partagé avec l'hôte | Propre à chaque machine |
-> | Démarrage | Généralement très rapide | Généralement plus lent |
-> | Taille | Souvent modeste | Souvent importante |
+> | Système d'exploitation | Noyau partagé avec l'hôte | Système complet et distinct |
+> | Démarrage | Généralement quelques secondes ou moins | Généralement plus long |
+> | Taille | Souvent quelques dizaines ou centaines de mégaoctets | Souvent plusieurs gigaoctets |
 > | Isolation | Bonne, mais moins forte | Plus forte |
-> | Usage typique | Applications et services | Systèmes complets |
 >
-> Par analogie, les machines virtuelles sont des maisons individuelles, chacune avec ses fondations, tandis que les conteneurs sont les appartements d'un même immeuble, qui partagent les fondations mais disposent chacun d'une porte fermée.
+> Pour recourir de nouveau à une image, la machine virtuelle est une maison individuelle, avec ses fondations et sa chaudière, tandis que le conteneur est un appartement dans un immeuble, qui partage les fondations avec ses voisins.
 >
-> Il faut toutefois préciser un détail qui vous concerne si vous utilisez Windows. Les conteneurs Linux ont besoin d'un noyau Linux. Docker Desktop, l'application destinée aux postes de travail, fait donc fonctionner sous Windows un environnement Linux virtualisé, le plus souvent au moyen de WSL 2 (*Windows Subsystem for Linux*, ou sous-système Windows pour Linux, deuxième version). Les deux technologies se complètent ainsi au lieu de s'opposer.
+> Il convient de noter un point qui vous concerne peut-être. Les conteneurs Linux ont besoin d'un noyau Linux. Sous Windows ou macOS, l'application **Docker Desktop** fait donc fonctionner discrètement une machine virtuelle Linux. Sous Windows 11 Famille, elle s'appuie sur **WSL 2** (*Windows Subsystem for Linux*, le sous-système Windows pour Linux, version 2).
 >
-> ## 4. Le fonctionnement sous le capot
+> ## 5. Le fonctionnement interne
 >
-> L'isolation des conteneurs n'a rien de magique. Elle s'appuie sur des mécanismes du noyau Linux.
+> Sous Linux, l'isolation repose principalement sur trois mécanismes.
 >
-> - Les **espaces de noms** (*namespaces*) limitent ce qu'un conteneur peut *voir* : ses processus, son réseau, son arborescence de fichiers.
-> - Les **groupes de contrôle** (*cgroups*, abréviation de *control groups*) permettent de limiter ce qu'un conteneur peut *consommer*, par exemple en mémoire ou en temps de processeur.
-> - Le **système de fichiers en couches** permet de composer une image par strates successives. Une couche identique peut être partagée entre plusieurs images, ce qui économise de l'espace et du temps.
+> 1. Les **espaces de noms** (*namespaces*) limitent ce qu'un conteneur peut voir : ses propres processus (programmes en cours d'exécution), son propre réseau, ses propres fichiers.
+> 2. Les **groupes de contrôle** (*cgroups*) permettent de limiter ce qu'il peut consommer, notamment la mémoire et le processeur.
+> 3. Un **système de fichiers en couches**, tel qu'OverlayFS, superpose les différentes strates d'une image.
 >
-> Il faut également noter que Docker suit une architecture de type client et serveur. La commande `docker` que l'on saisit est le **client**. Elle transmet les demandes à un **démon** (un programme qui travaille en arrière-plan), nommé `dockerd`, lequel s'appuie à son tour sur `containerd` et `runc` pour créer et exécuter les conteneurs.
+> Ce troisième mécanisme mérite un développement. Chaque étape de fabrication qui modifie les fichiers ajoute une couche. Les couches inchangées peuvent être réutilisées, ce qui accélère les fabrications suivantes et économise de l'espace.
 >
-> ## 5. Deux exemples détaillés
+> Quant à l'architecture, la commande `docker` que vous saisissez est un client. Elle transmet vos demandes à un programme qui travaille en arrière-plan, le **démon** `dockerd`, lequel s'appuie à son tour sur les composants `containerd` et `runc` pour faire vivre les conteneurs.
 >
-> ### Premier exemple : lancer un serveur web
+> ## 6. Exemples pratiques
+>
+> Les exemples suivants supposent que Docker est installé et démarré. Je ne les ai pas exécutés ici.
+>
+> ### Premier exemple : un serveur web en une commande
 >
 > ```bash
-> docker run -d -p 8080:80 --name mon-site nginx
+> docker run --rm -p 8080:80 nginx
 > ```
 >
-> Examinons chaque élément :
+> - `docker run` crée et démarre un conteneur.
+> - `--rm` le supprime après son arrêt.
+> - `-p 8080:80` relie le port 8080 de votre ordinateur au port 80 du conteneur. Un **port** est en quelque sorte un numéro de porte réseau.
+> - `nginx` désigne l'image d'un serveur web répandu, téléchargée si elle n'est pas déjà présente.
 >
-> 1. `docker run` crée un conteneur et le démarre.
-> 2. `-d` (pour *detached*) le fait tourner en arrière-plan.
-> 3. `-p 8080:80` relie le port 8080 de votre machine au port 80 du conteneur (un port étant une sorte de numéro de porte réseau).
-> 4. `--name mon-site` donne au conteneur un nom lisible.
-> 5. `nginx` désigne l'image utilisée, celle d'un serveur web très répandu, téléchargée si elle est absente.
+> En ouvrant `http://localhost:8080` dans un navigateur, vous devriez voir la page d'accueil de nginx. La combinaison des touches Ctrl et C arrête le conteneur.
 >
-> En ouvrant ensuite `http://localhost:8080` dans un navigateur, vous devriez voir la page d'accueil de nginx.
+> ### Second exemple : fabriquer sa propre image
 >
-> ### Second exemple : construire sa propre image
->
-> Supposons un fichier `app.py` qui ne fait appel à aucune bibliothèque externe. Voici un Dockerfile complet :
+> Dans un dossier vide, créez un fichier `index.html` contenant le texte de votre choix, puis un fichier nommé `Dockerfile` :
 >
 > ```dockerfile
 > FROM python:3.13-slim
 > WORKDIR /app
-> COPY app.py .
-> CMD ["python", "app.py"]
+> COPY index.html .
+> EXPOSE 8000
+> CMD ["python", "-m", "http.server", "8000"]
 > ```
 >
-> 1. `FROM` choisit l'image de départ, qui contient déjà Python.
-> 2. `WORKDIR` définit le dossier de travail à l'intérieur de l'image.
-> 3. `COPY` y copie votre fichier.
-> 4. `CMD` indique la commande exécutée au démarrage du conteneur.
+> - `FROM` choisit l'image de départ, qui contient déjà Python.
+> - `WORKDIR` définit le dossier de travail.
+> - `COPY` place votre page dans l'image.
+> - `EXPOSE` indique le port prévu, sans toutefois le publier.
+> - `CMD` précise la commande lancée au démarrage.
 >
-> On construit puis on lance l'image ainsi :
+> Ensuite, depuis ce dossier :
 >
 > ```bash
-> docker build -t mon-app .
-> docker run --rm mon-app
+> docker build -t mon-site .
+> docker run --rm -p 8080:8000 mon-site
 > ```
 >
-> L'option `-t` attribue un nom à l'image, le point désigne le dossier courant, et `--rm` supprime le conteneur une fois son exécution terminée.
+> La première commande fabrique l'image et la nomme `mon-site`. La seconde la lance. Il faut avoir arrêté le premier exemple, faute de quoi le port 8080 sera déjà occupé.
 >
-> ## 6. Alternatives et erreurs fréquentes
+> ## 7. Avantages, limites et voisinage
 >
-> Docker n'est pas le seul outil de ce domaine.
+> **Les avantages** sont la reproductibilité, la rapidité de démarrage, la séparation entre les projets et la facilité d'essayer un logiciel sans l'installer directement sur sa machine.
 >
-> | Outil | Avantage | Inconvénient |
-> |---|---|---|
-> | Docker | Très documenté, très répandu | Docker Desktop requiert une licence payante dans certaines organisations |
-> | Podman | Fonctionne sans démon central | Quelques différences de comportement |
-> | LXC (*Linux Containers*) | Proche d'un système complet | Moins orienté vers l'empaquetage d'applications |
+> **Les limites** sont une courbe d'apprentissage réelle, une consommation d'espace disque qui s'accumule, et une isolation qui ne constitue pas une barrière de sécurité absolue.
 >
-> Quant aux erreurs, les plus courantes sont les suivantes :
+> **Les outils voisins** sont les suivants :
 >
-> 1. **Conserver des données uniquement dans le conteneur.** Elles disparaissent lorsqu'il est supprimé. Il convient d'utiliser un **volume**, c'est-à-dire un espace de stockage qui survit au conteneur.
-> 2. **Inscrire des mots de passe dans une image.** Toute personne ayant accès à l'image pourrait les retrouver.
-> 3. **Croire qu'un conteneur est parfaitement étanche.** Le noyau étant partagé, la prudence reste de mise avec les images d'origine inconnue.
+> - **Docker Compose** décrit dans un seul fichier plusieurs conteneurs qui travaillent ensemble, par exemple un site et sa base de données. Il est pratique, mais destiné avant tout à des installations assez simples.
+> - **Podman** est une solution concurrente, qui fonctionne sans démon central. Son écosystème est toutefois moins répandu.
+> - **Kubernetes** orchestre des conteneurs sur de nombreuses machines. Il est puissant, mais nettement plus complexe.
 >
-> ## 7. Foire aux questions
->
-> **Docker est-il gratuit ?** Le moteur Docker est un logiciel libre. Docker Desktop est gratuit notamment pour l'usage personnel, l'enseignement et les petites entreprises, mais payant pour les organisations plus grandes.
->
-> **Faut-il connaître Linux ?** Ce n'est pas obligatoire pour débuter, bien que quelques notions rendent l'apprentissage nettement plus confortable.
->
-> **Qu'est-ce que Docker Compose ?** C'est un outil qui décrit dans un seul fichier plusieurs conteneurs devant fonctionner ensemble, par exemple un site et sa base de données.
->
-> **Quelle différence avec Kubernetes ?** Docker permet de construire et d'exécuter des conteneurs. Kubernetes les **orchestre**, c'est-à-dire qu'il en coordonne un grand nombre sur plusieurs machines.
->
-> **Docker rend-il une application plus rapide ?** Pas en lui-même. Son apport principal réside dans la reproductibilité et la facilité de déploiement.
+> **Les erreurs fréquentes** consistent à conserver des données importantes dans le conteneur sans volume, à inscrire des mots de passe dans une image, ou à croire qu'`EXPOSE` suffit à rendre un service accessible.
 >
 > ## Glossaire
 >
-> - **Conteneur** : exécution isolée d'une image.
-> - **Démon** : programme fonctionnant en arrière-plan.
-> - **Déploiement** : mise en service d'une application.
-> - **Image** : modèle figé servant à créer des conteneurs.
-> - **Noyau** : cœur du système d'exploitation.
-> - **Volume** : stockage persistant.
+> - **Hôte** : la machine qui fait tourner les conteneurs.
+> - **Étiquette** (*tag*) : la mention qui distingue les versions d'une image, comme `3.13-slim`.
+> - **Orchestration** : la gestion automatisée d'un grand nombre de conteneurs.
+> - **OCI** (*Open Container Initiative*) : le projet qui normalise les formats d'images et leur exécution.
 >
-> ---
+> ## Foire aux questions
 >
-> ## ✅ La réponse
+> **Docker est-il gratuit ?** Le moteur Docker est un logiciel libre. Docker Desktop est gratuit notamment pour l'usage personnel, l'enseignement et les petites entreprises, mais payant pour les organisations plus importantes. Les conditions en vigueur sont à vérifier auprès de l'éditeur.
 >
-> **Docker est un outil qui permet d'emballer une application avec tout ce dont elle a besoin dans une image, puis de l'exécuter dans un conteneur isolé, de façon reproductible d'une machine à l'autre.** Le conteneur partage le noyau du système qui l'héberge, ce qui le rend généralement plus léger qu'une machine virtuelle.
+> **Un conteneur est-il une machine virtuelle légère ?** La formule aide à débuter, mais elle est inexacte : il s'agit plutôt de processus isolés.
 >
-> ## Résumé, puis conclusion du résumé
+> **Mes données disparaissent-elles à l'arrêt ?** Non, l'arrêt les conserve. En revanche, la suppression du conteneur efface ce qui n'est pas placé dans un volume ou dans un dossier partagé avec l'hôte.
 >
-> En résumé, nous avons vu le problème des environnements divergents, les notions d'image, de conteneur, de Dockerfile et de registre, la distinction avec les machines virtuelles, les mécanismes internes, deux exemples et les principaux pièges.
+> **Faut-il connaître Linux ?** Ce n'est pas indispensable pour commencer, quoique quelques notions soient fort utiles.
 >
-> Pour conclure ce résumé, une seule formule mérite d'être retenue : **le programme voyage avec son environnement**.
+> **Docker est-il réservé aux serveurs web ?** Nullement. Il sert également pour des bases de données, des scripts, des outils de test et bien d'autres usages.
 >
-> Je demeure à votre entière disposition pour poursuivre. Souhaitez-vous que je vous guide dans l'installation de Docker Desktop sous Windows ? Préférez-vous découvrir Docker Compose au travers d'un exemple complet ? Avez-vous déjà un projet précis que vous aimeriez placer dans un conteneur et, si oui, dans quel langage est-il écrit ?
+> ## Synthèse, puis conclusion de la synthèse
+>
+> En résumé, Docker emballe une application avec son environnement dans une image, puis exécute cette image sous forme de conteneur isolé. Le Dockerfile est la recette, le registre est le lieu de partage, et le volume conserve les données.
+>
+> Pour conclure cette synthèse : **une image que l'on fabrique, que l'on transporte et que l'on lance**. Si vous ne reteniez qu'une phrase, que ce soit celle-là.
+>
+> Je demeure à votre entière disposition pour prolonger cet exposé. Souhaitez-vous installer Docker sous Windows ? Désirez-vous conteneuriser un projet existant, et dans quel langage est-il écrit ? Préférez-vous que nous étudiions Docker Compose, les volumes ou le réseau ?
 
 </details>
 
@@ -306,7 +297,7 @@ Claude Sonnet 5.6 dans Claude Code, 8 tâches en anglais, **un seul essai chacun
 
 Coût estimé des 8 tâches au tarif API : 0,056 $ → 0,362 $.
 
-Une question en français, lancée avec `/tunnelman` : 819 → 4895 tokens (×6,0).
+Une question en français, lancée avec `/tunnelman` : 819 → 5172 tokens (×6,3). Une question en chinois : 955 → 4253 tokens (×4,5).
 
 ### Pas testé
 

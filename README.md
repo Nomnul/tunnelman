@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/banner.png" alt="TunnelMan" width="100%"></p>
 
-<p align="center"><b>English</b> · <a href="README.fr.md">Français</a></p>
+<p align="center"><b>English</b> · <a href="README.fr.md">Français</a> · <a href="README.zh.md">简体中文</a></p>
 
 <p align="center">
   <b>More tokens, talking like a lecturer who has all day.</b><br>
@@ -265,7 +265,7 @@ Claude Sonnet 5.6 in Claude Code, 8 tasks in English, **one run each**. Averages
 
 Estimated cost of the 8 tasks at API prices: $0.056 → $0.362.
 
-One question in French, started with `/tunnelman`: 819 → 4895 tokens (×6.0).
+One question in French, started with `/tunnelman`: 819 → 5172 tokens (×6.3). One question in Chinese: 955 → 4253 tokens (×4.5).
 
 ### Not tested
 
