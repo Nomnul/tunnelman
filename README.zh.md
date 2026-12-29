@@ -1,5 +1,3 @@
-<p align="center"><img src="assets/banner.png" alt="TunnelMan" width="100%"></p>
-
 <p align="center"><a href="README.md">English</a> · <a href="README.fr.md">Français</a> · <b>简体中文</b></p>
 
 <p align="center">
